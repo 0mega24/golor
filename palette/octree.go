@@ -28,7 +28,7 @@ func (n *octNode) add(o *octNode) {
 }
 
 // extractOctree coarsens channel-bit buckets, then merges the finer level to reach n.
-func extractOctree(swatches []swatch, n int) []golor.Color {
+func extractOctree(swatches []swatch, n int) []swatch {
 	// The finest level consists of the distinct colors.
 	previous := make([]octNode, len(swatches))
 	for i, s := range swatches {
@@ -45,11 +45,11 @@ func extractOctree(swatches []swatch, n int) []golor.Color {
 		level := groupNodes(previous, parent)
 		switch {
 		case len(level) == n:
-			return nodeColors(level)
+			return nodeSwatches(level)
 		case len(level) < n:
-			return nodeColors(reduceNodes(previous, n))
+			return nodeSwatches(reduceNodes(previous, n))
 		case bits == 0:
-			return nodeColors(level)
+			return nodeSwatches(level)
 		}
 		previous = level
 		parent = func(k uint32) uint32 { // Map the level key to the next coarser level key.
@@ -198,11 +198,11 @@ func reduceNodes(nodes []octNode, n int) []octNode {
 	return out
 }
 
-func nodeColors(nodes []octNode) []golor.Color {
+func nodeSwatches(nodes []octNode) []swatch {
 	swatches := make([]swatch, len(nodes))
 	for i := range nodes {
 		swatches[i] = newSwatch(nodes[i].mean(), nodes[i].count)
 	}
 	slices.SortFunc(swatches, compareSwatches)
-	return swatchColors(swatches)
+	return swatches
 }

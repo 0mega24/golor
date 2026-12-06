@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 ## [Unreleased]
 
 ### Added
+- `palette`: `ExtractWeighted` returns each extracted colour with its share of the counted pixels (`Swatch{Color, Weight}`), from the counts the algorithms already keep. `Extract` is unchanged.
 - `gradient`: HSV and linear-light RGB (including multi-stop variants), configurable `Between`/`Generate` with positioned stops and hard transitions, shorter/longer/increasing/decreasing hue routes, easing and logarithmic curves, and LCH/OKLCH chroma callbacks and minimum chroma. Existing gradient defaults are unchanged.
 - `convert`: OKLab and OKLCH (`ToOKLab`, `FromOKLab`, `ToOKLCH`, `FromOKLCH`, `DeltaEOK`), Display P3 (`ToP3`, `FromP3`), and CIE XYZ D65 (`ToXYZ`, `FromXYZ`).
 - `convert`: gamut checks (`InGamut` on `LAB`, `LCH`, `OKLab`, `OKLCH`; `P3.InSRGBGamut`) and CSS Color 4 gamut mapping (`FromLABMapped`, `FromLCHMapped`, `FromOKLabMapped`, `FromOKLCHMapped`, `FromP3Mapped`), which reduce OKLCH chroma instead of clipping individual channels.
