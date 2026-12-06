@@ -8,7 +8,6 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/0mega24/golor/v2"
 	"github.com/0mega24/golor/v2/convert"
 	"github.com/0mega24/golor/v2/internal/space"
 )
@@ -260,7 +259,7 @@ func (km *kmeans) updateCentroids() {
 }
 
 // extractKMeans uses OKLab k-means++, Hamerly bounds, and deterministic parallel chunks.
-func extractKMeans(swatches []swatch, n int, seed int64, maxIterations int) []golor.Color {
+func extractKMeans(swatches []swatch, n int, seed int64, maxIterations int) []swatch {
 	p := newPoints(swatches)
 	m := len(p.l)
 	cl, ca, cb := initialCentroids(&p, min(n, m), seed)
@@ -284,7 +283,7 @@ func extractKMeans(swatches []swatch, n int, seed int64, maxIterations int) []go
 			break
 		}
 	}
-	return clusterColors(&p, km.assign, k)
+	return clusterSwatches(&p, km.assign, k)
 }
 
 // initialCentroids starts with the most frequent color, then uses weighted D² sampling.
@@ -328,9 +327,9 @@ func initialCentroids(p *points, n int, seed int64) (cl, ca, cb []float64) {
 	}
 }
 
-// clusterColors computes each non-empty cluster's count-weighted OKLab mean, converts the
+// clusterSwatches computes each non-empty cluster's count-weighted OKLab mean, converts the
 // mean to sRGB, and orders clusters by decreasing frequency.
-func clusterColors(p *points, assign []int, k int) []golor.Color {
+func clusterSwatches(p *points, assign []int, k int) []swatch {
 	type acc struct{ l, a, b, w, alpha float64 }
 	accs := make([]acc, k)
 	counts := make([]int, k)
@@ -356,5 +355,5 @@ func clusterColors(p *points, assign []int, k int) []golor.Color {
 		clusters = append(clusters, newSwatch(col, counts[j]))
 	}
 	slices.SortFunc(clusters, compareSwatches)
-	return swatchColors(clusters)
+	return clusters
 }

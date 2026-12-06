@@ -50,7 +50,7 @@ func channel8(key uint32, c uint) uint32 {
 	return (key >> (24 - 8*c)) & 0xff
 }
 
-func extractMedianCut(swatches []swatch, n int) []golor.Color {
+func extractMedianCut(swatches []swatch, n int) []swatch {
 	items := make([]mcItem, len(swatches))
 	for i, s := range swatches {
 		items[i] = mcItem{key: s.key, count: s.count}
@@ -70,9 +70,9 @@ func extractMedianCut(swatches []swatch, n int) []golor.Color {
 		buckets = append(buckets, left, right)
 	}
 	slices.SortStableFunc(buckets, func(a, b bucket) int { return cmp.Compare(b.count, a.count) })
-	colors := make([]golor.Color, len(buckets))
+	colors := make([]swatch, len(buckets))
 	for i, bucket := range buckets {
-		colors[i] = bucketAverage(bucket.items)
+		colors[i] = newSwatch(bucketAverage(bucket.items), bucket.count)
 	}
 	return colors
 }

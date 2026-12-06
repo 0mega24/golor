@@ -76,6 +76,35 @@ func WithMinAlpha(a uint8) Option {
 // Extract returns up to n dominant colors, most frequent first.
 // Nil/empty images, no qualifying pixels, or n <= 0 return nil.
 func Extract(img image.Image, n int, opts ...Option) []golor.Color {
+	return swatchColors(extractSwatches(img, n, opts...))
+}
+
+// Swatch is an extracted color and its share of the counted pixels.
+// Weight is in [0, 1]; the weights of one result sum to 1.
+type Swatch struct {
+	Color  golor.Color
+	Weight float64
+}
+
+// ExtractWeighted returns up to n dominant colors and their pixel shares, most frequent first.
+// Nil/empty images, no qualifying pixels, or n <= 0 return nil.
+func ExtractWeighted(img image.Image, n int, opts ...Option) []Swatch {
+	swatches := extractSwatches(img, n, opts...)
+	if swatches == nil {
+		return nil
+	}
+	total := 0
+	for _, s := range swatches {
+		total += s.count
+	}
+	result := make([]Swatch, len(swatches))
+	for i, s := range swatches {
+		result[i] = Swatch{Color: s.color, Weight: float64(s.count) / float64(total)}
+	}
+	return result
+}
+
+func extractSwatches(img image.Image, n int, opts ...Option) []swatch {
 	cfg := options{
 		algorithm:     DefaultAlgorithm,
 		seed:          DefaultSeed,
@@ -97,7 +126,7 @@ func Extract(img image.Image, n int, opts ...Option) []golor.Color {
 	}
 	if n >= len(swatches) {
 		slices.SortFunc(swatches, compareSwatches)
-		return swatchColors(swatches)
+		return swatches
 	}
 	switch cfg.algorithm {
 	case KMeans:
@@ -250,6 +279,9 @@ func keyColor(key uint32) golor.Color {
 }
 
 func swatchColors(swatches []swatch) []golor.Color {
+	if swatches == nil {
+		return nil
+	}
 	colors := make([]golor.Color, len(swatches))
 	for i, s := range swatches {
 		colors[i] = s.color
