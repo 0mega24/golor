@@ -8,8 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-21
+
 ### Added
 - CLI: `golor palette` reads WebP, BMP and TIFF images, and an unknown format now says which formats it reads.
+
+## [2.1.0] - 2026-12-06
+
+### Added
 - `palette`: `ExtractWeighted` returns each extracted colour with its share of the counted pixels (`Swatch{Color, Weight}`), from the counts the algorithms already keep. `Extract` is unchanged.
 - `gradient`: HSV and linear-light RGB (including multi-stop variants), configurable `Between`/`Generate` with positioned stops and hard transitions, shorter/longer/increasing/decreasing hue routes, easing and logarithmic curves, and LCH/OKLCH chroma callbacks and minimum chroma. Existing gradient defaults are unchanged.
 - `convert`: OKLab and OKLCH (`ToOKLab`, `FromOKLab`, `ToOKLCH`, `FromOKLCH`, `DeltaEOK`), Display P3 (`ToP3`, `FromP3`), and CIE XYZ D65 (`ToXYZ`, `FromXYZ`).
@@ -84,5 +90,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 - Delta E functions composite non-opaque colors over white before Lab comparison.
 - `colorblind.AccessiblePalette` now uses a bounded adaptive hue-shift search and returns best-effort results for pathological palettes.
 
-[Unreleased]: https://github.com/0mega24/golor/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/0mega24/golor/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/0mega24/golor/compare/v2.1.0...v2.2.0
+[2.1.0]: https://github.com/0mega24/golor/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/0mega24/golor/releases/tag/v2.0.0
