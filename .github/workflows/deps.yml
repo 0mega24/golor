@@ -1,0 +1,55 @@
+# Dependabot PRs: wait for the required CI checks, merge, then tag the next patch version so
+# modules can require it. Merge and tag happen here, because a merge made with GITHUB_TOKEN
+# starts no other workflow.
+name: Deps
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+# One merge and tag at a time, so two PRs never take the same version.
+concurrency:
+  group: deps
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      checks: read # wait for CI
+      contents: write # merge and tag
+      pull-requests: write # merge the PR
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0 # tags for the next version
+          persist-credentials: true # zizmor: ignore[artipacked] the tag is pushed
+      - name: Wait for CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          sleep 30 # let CI register its checks
+          gh pr checks "$PR" --required --watch --fail-fast --interval 30
+      - name: Merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR" --merge --match-head-commit "$HEAD_SHA"
+      - name: Tag the next patch version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main --tags
+          last=$(git tag -l 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1)
+          IFS=. read -r major minor patch <<<"${last#v}"
+          next="v$major.$minor.$((patch + 1))"
+          git tag -a "$next" -m "golor ${next#v}" origin/main
+          git push origin "$next"
+          gh release create "$next" --verify-tag --generate-notes --title "golor ${next#v}"
+          curl -fsS "https://proxy.golang.org/github.com/0mega24/golor/v2/@v/$next.info"
