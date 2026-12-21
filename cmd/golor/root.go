@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image"
 	_ "image/gif"
@@ -13,6 +14,9 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
+	_ "golang.org/x/image/bmp"
+	_ "golang.org/x/image/tiff"
+	_ "golang.org/x/image/webp"
 
 	"github.com/0mega24/golor/v2"
 	"github.com/0mega24/golor/v2/ansi"
@@ -399,6 +403,9 @@ func extractPalette(path string, n int, algorithm palette.Algorithm) ([]golor.Co
 	}()
 
 	img, _, err := image.Decode(file)
+	if errors.Is(err, image.ErrFormat) {
+		return nil, errors.New("unsupported image format (golor reads JPEG, PNG, GIF, WebP, BMP and TIFF)")
+	}
 	if err != nil {
 		return nil, err
 	}
