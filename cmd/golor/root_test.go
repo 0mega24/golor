@@ -140,3 +140,14 @@ func TestConvertModernSpacesAndContrastAPCA(t *testing.T) {
 		t.Fatalf("contrast JSON = %s (%v)", stdout.String(), err)
 	}
 }
+
+func TestPaletteImageFormats(t *testing.T) {
+	for _, name := range []string{"forest.webp", "lossless.webp", "forest.bmp", "forest.tiff", "webp-named.jpg"} {
+		t.Run(name, func(t *testing.T) {
+			var stdout, stderr bytes.Buffer
+			if err := execute(&stdout, &stderr, []string{"--json", "palette", "testdata/" + name, "-n", "2"}); err != nil {
+				t.Fatalf("execute() error = %v, stderr = %s", err, stderr.String())
+			}
+		})
+	}
+}
