@@ -1,7 +1,7 @@
 # golor
 
-A Go library and a command line tool for color: parse, change, convert, mix, and check contrast.
-For Go programs that work with color, such as theme generators, terminal tools and accessibility checks.
+**A Go library and a command line tool for color**: parse, change, convert, mix, and check contrast. For Go programs that work with
+color, such as theme generators, terminal tools and accessibility checks.
 
 ```go
 package main
@@ -24,7 +24,15 @@ func main() {
 }
 ```
 
-Documentation: <https://docs.omega24.dev/golor/>
+**Docs: [docs.omega24.dev/golor](https://docs.omega24.dev/golor/)**
+
+## What it does
+
+- **One `Color` type**: sRGB with alpha. It reads hex and the CSS Color 4 forms: named colors, `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` and `color()`.
+- **Conversion** to HSL, HSV, CMYK, XYZ, L\*a\*b\*, LCH, OKLab, OKLCH and Display P3.
+- **Changes and mixes**: adjustments, blend modes, harmonies and gradients.
+- **Checks**: WCAG 2.1 and APCA contrast, color difference, color vision deficiency.
+- **Palettes** from images.
 
 ## Install
 
@@ -40,6 +48,8 @@ The command:
 go install github.com/0mega24/golor/v2/cmd/golor@latest
 ```
 
+More in [Install](https://docs.omega24.dev/golor/install/).
+
 ## First use
 
 ```sh
@@ -48,28 +58,23 @@ golor contrast "#777777" "#ffffff" --enforce 4.5
 golor palette wallpaper.png -n 6
 ```
 
-## What is in it
+## Status
 
-- One `Color` type: sRGB with alpha. It reads hex and the CSS Color 4 forms: named colors, `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` and `color()`.
-- Conversion to HSL, HSV, CMYK, XYZ, L\*a\*b\*, LCH, OKLab, OKLCH and Display P3.
-- Adjustments, blend modes, harmonies and gradients.
-- WCAG 2.1 and APCA contrast, color difference, color vision deficiency.
-- Palettes from images.
+golor is at version 2 and follows semantic versioning.
 
-It works in sRGB. Colors outside sRGB are mapped or clipped into it. CMYK has no color profile.
+- It works in sRGB. Colors outside sRGB are mapped or clipped into it.
+- CMYK has no color profile.
 
-## Documentation
+## Docs
 
-- [Install](https://docs.omega24.dev/golor/install/)
 - [Create and change colors](https://docs.omega24.dev/golor/colors/)
-- [Convert and blend](https://docs.omega24.dev/golor/convert/)
-- [Check contrast](https://docs.omega24.dev/golor/contrast/)
-- [Make palettes](https://docs.omega24.dev/golor/palettes/)
-- [Make gradients](https://docs.omega24.dev/golor/gradients/)
-- [The golor command](https://docs.omega24.dev/golor/cli/)
+- [Convert and blend](https://docs.omega24.dev/golor/convert/): between color spaces
+- [Check contrast](https://docs.omega24.dev/golor/contrast/): WCAG 2.1 and APCA
+- [Make palettes](https://docs.omega24.dev/golor/palettes/) and [gradients](https://docs.omega24.dev/golor/gradients/)
+- [The golor command](https://docs.omega24.dev/golor/cli/): every option
 - [Go API on pkg.go.dev](https://pkg.go.dev/github.com/0mega24/golor/v2)
 
-## Build from source
+## Build and contribute
 
 ```sh
 git clone https://github.com/0mega24/golor
@@ -83,4 +88,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Apache 2.0, see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).
