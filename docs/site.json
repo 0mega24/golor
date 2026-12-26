@@ -1,0 +1,32 @@
+{
+  "title": "golor",
+  "description": "A Go library and command line tool for color: change, convert, check contrast.",
+  "headline": "One color type, everything you do with it",
+  "intro": "golor parses, changes, mixes and compares colors in Go, and checks if text on a background can be read.",
+  "command": "go run github.com/0mega24/golor/v2/cmd/golor@latest preview tomato",
+  "chapters": [
+    {
+      "title": "Start here",
+      "pages": [
+        { "page": "install", "about": "The library and the command" },
+        { "page": "colors", "about": "Parse, print, lighten, chain" }
+      ]
+    },
+    {
+      "title": "Work with color",
+      "pages": [
+        { "page": "convert", "about": "OKLCH, CMYK, P3, blend modes" },
+        { "page": "contrast", "about": "WCAG, APCA, color blindness" },
+        { "page": "palettes", "about": "From a picture or a rule" },
+        { "page": "gradients", "about": "Between two colors or more" }
+      ]
+    },
+    {
+      "title": "Reference",
+      "pages": [
+        { "page": "cli", "about": "Commands and flags" },
+        { "link": "https://pkg.go.dev/github.com/0mega24/golor/v2", "title": "Go API" }
+      ]
+    }
+  ]
+}
